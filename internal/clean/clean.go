@@ -454,7 +454,9 @@ func normalizeSubsidy(amount float64, unit string, capacityGWh float64) (float64
 		if math.IsNaN(capacityGWh) || capacityGWh <= 0 {
 			return math.NaN(), nil
 		}
-		return amount * capacityGWh * 1e6, nil
+		// 1 GWh = 1e3 MWh, so convert capacity to MWh before applying the
+		// per-MWh subsidy rate.
+		return amount * capacityGWh * 1e3, nil
 	default:
 		return 0, fmt.Errorf("unsupported subsidy unit %q", unit)
 	}
